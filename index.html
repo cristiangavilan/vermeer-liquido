@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mauritshuis Virtual — Vermeer Líquido: La Fragilidad del Píxel</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Fuentes de Tipografía de Galería / Museo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <!-- CDN p5.js v1.11.3 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+  </head>
+  <body>
+    <!-- Ambiente de Galería de Museo con Pared Azul e Iluminación Spotlight -->
+    <div class="museum-gallery">
+      <div class="spotlight"></div>
+
+      <!-- Encabezado de la Galería de Museo -->
+      <header class="museum-header">
+        <span class="museum-subtitle">ROYAL PICTURE GALLERY MAURITSHUIS</span>
+        <h1 class="museum-hall-title">Pabellón de la Materia Efímera</h1>
+      </header>
+
+      <!-- Contenedor Principal de la Obra -->
+      <div class="artwork-container">
+        <!-- Marco Barroco Tallado en Oro 3D -->
+        <div class="gold-frame">
+          <div class="frame-bevel-outer"></div>
+          <div class="frame-bevel-inner">
+            <!-- Canvas de p5.js -->
+            <div id="canvas-holder"></div>
+          </div>
+        </div>
+
+        <!-- Placa o Cartela Informativa de Latón de Museo -->
+        <div class="museum-plaque">
+          <div class="plaque-screw top-left"></div>
+          <div class="plaque-screw top-right"></div>
+          <div class="plaque-screw bottom-left"></div>
+          <div class="plaque-screw bottom-right"></div>
+
+          <h2 class="artist-name">JOHANNES VERMEER (1632–1675)</h2>
+          <h1 class="artwork-title">Vermeer Líquido: La Fragilidad del Píxel</h1>
+          <p class="artwork-meta">c. 1665 / 2026 — Óleo dinámico sobre lienzo de memoria</p>
+
+          <!-- Insinuación poética del curador (sin revelar la mecánica explícita) -->
+          <div class="museum-curator-notice">
+            <span class="notice-icon">📜</span>
+            <p class="notice-text">
+              <em>«Nota de conservación: Superficie en proceso permanente de secado. Se ruega no rozar la película de pigmento fresco.»</em>
+            </p>
+          </div>
+      </div>
+
+      <!-- Pie de Página Institucional y Créditos Académicos -->
+      <footer class="museum-footer">
+        <p class="footer-credits">
+          Esta obra es una adaptación web del trabajo final de la materia <strong>Programación Orientada al Arte Multimedial I (2026)</strong>, Profesor: <strong>Mauricio Guttierrez</strong>, dentro del marco de estudio de la carrera <strong>Licenciatura en Artes y Tecnologías</strong> de la <strong>Universidad Nacional de Quilmes (Virtual)</strong>.
+        </p>
+        <p class="footer-author">Estudiante: <span>Cristian Gavilan</span></p>
+      </footer>
+    </div>
+
+    <script src="js/particle.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

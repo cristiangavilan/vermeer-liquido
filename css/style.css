@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: #080d14;
+  font-family: 'Montserrat', sans-serif;
+  color: #e2d7c5;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   AMBIENTE DE MUSEO: PARED AZUL ROYAL Y SPOTLIGHT
+   Inspirado en la sala del Museo Mauritshuis de La Haya
+   ========================================== */
+.museum-gallery {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  /* Pared Azul Royal/Petrol con degradado radial y lineal de museo */
+  background: 
+    radial-gradient(circle at 50% 18%, rgba(255, 230, 180, 0.25) 0%, rgba(30, 55, 85, 0.45) 40%, rgba(8, 13, 20, 0.98) 80%),
+    linear-gradient(135deg, #101c2b 0%, #0c1622 50%, #060a10 100%);
+  background-attachment: fixed;
+}
+
+/* Textura sutil de tela de pared de museo */
+.museum-gallery::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Haz de luz focalizada (Spotlight) desde el techo del museo */
+.spotlight {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 200, 0.22) 0%, rgba(255, 220, 150, 0.06) 45%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ==========================================
+   ENCABEZADO DE LA GALERÍA DE MUSEO
+   ========================================== */
+.museum-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+.museum-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #a8946e;
+  display: block;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.museum-hall-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #e6c88b;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 215, 120, 0.15);
+}
+
+/* ==========================================
+   ESTRUCTURA DEL CUADRO Y MARCO 3D
+   ========================================== */
+.artwork-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+}
+
+/* MARCO BARROCO DE ORO TALLADO 3D CON RELIEVE Y PROFUNDIDAD */
+.gold-frame {
+  position: relative;
+  padding: 32px;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    #cf9f38 0%,
+    #ffd700 10%,
+    #8f6a1e 25%,
+    #fff3a8 40%,
+    #b8860b 55%,
+    #573e0c 70%,
+    #e6c35c 85%,
+    #996f1d 100%
+  );
+  box-shadow: 
+    0 35px 90px rgba(0, 0, 0, 0.95),
+    0 15px 35px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 4px #573e0c,
+    inset 0 0 0 8px #ffd700,
+    inset 0 0 0 14px #7a5813;
+  border: 5px solid #4a340a;
+}
+
+/* Bisel exterior tallado */
+.frame-bevel-outer {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+/* Passepartout de Terciopelo Oscuro / Bisel Interior */
+.frame-bevel-inner {
+  position: relative;
+  padding: 16px;
+  background: linear-gradient(145deg, #18120d 0%, #0d0906 100%);
+  border: 3px solid #6e4e13;
+  box-shadow: 
+    inset 0 0 25px rgba(0, 0, 0, 0.95),
+    0 0 0 2px #d4af37;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#canvas-holder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#canvas-holder canvas {
+  display: block;
+  width: min(560px, 72vw) !important;
+  height: auto !important;
+  aspect-ratio: 1080 / 1264;
+  object-fit: contain;
+  cursor: crosshair;
+  border: 1px solid #1a120b;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+
+  /* Compatibilidad total táctil y móvil */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ==========================================
+   CARTELA / PLACA DE LATÓN DE MUSEO
+   ========================================== */
+.museum-plaque {
+  position: relative;
+  margin-top: 24px;
+  padding: 16px 28px;
+  width: min(540px, 85vw);
+  background: linear-gradient(
+    135deg,
+    #8c671b 0%,
+    #d4af37 20%,
+    #fff2a3 40%,
+    #c59b27 65%,
+    #7a5811 100%
+  );
+  border: 1px solid #ffe885;
+  border-radius: 3px;
+  box-shadow: 
+    0 12px 25px rgba(0, 0, 0, 0.75),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  color: #1a1206;
+}
+
+/* Tornillos de latón en las 4 esquinas */
+.plaque-screw {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #b8860b 60%, #4a340a 100%);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.8), 0 1px 2px rgba(0,0,0,0.5);
+}
+.plaque-screw.top-left { top: 6px; left: 6px; }
+.plaque-screw.top-right { top: 6px; right: 6px; }
+.plaque-screw.bottom-left { bottom: 6px; left: 6px; }
+.plaque-screw.bottom-right { bottom: 6px; right: 6px; }
+
+.artist-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #3b2a09;
+  margin-bottom: 2px;
+}
+
+.artwork-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #140d02;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.artwork-meta {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: #4a3610;
+  margin-bottom: 8px;
+}
+
+.museum-curator-notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(74, 54, 16, 0.35);
+  margin-top: 6px;
+}
+
+.notice-icon {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.notice-text {
+  font-size: 0.72rem;
+  font-family: 'Montserrat', sans-serif;
+  font-style: italic;
+  color: #3d2b09;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ==========================================
+   ADAPTACIÓN MÓVIL Y RESPONSIVE (MEDIA QUERIES)
+   ========================================== */
+@media (max-width: 680px) {
+  .museum-gallery {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .museum-header {
+    margin-bottom: 14px;
+  }
+
+  .museum-subtitle {
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+  }
+
+  .museum-hall-title {
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+  }
+
+  .gold-frame {
+    padding: 16px;
+    border-width: 3px;
+    box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.9),
+      inset 0 0 0 2px #573e0c,
+      inset 0 0 0 5px #ffd700;
+  }
+
+  .frame-bevel-inner {
+    padding: 8px;
+  }
+
+  #canvas-holder canvas {
+    width: min(440px, 86vw) !important;
+  }
+
+  .museum-plaque {
+    margin-top: 16px;
+    padding: 12px 18px;
+    width: 90vw;
+  }
+
+  .artwork-title {
+    font-size: 0.98rem;
+  }
+
+  .artist-name {
+    font-size: 0.68rem;
+  }
+
+  .artwork-meta {
+    font-size: 0.65rem;
+  }
+
+  .notice-text {
+    font-size: 0.68rem;
+  }
+
+  .museum-footer {
+    margin-top: auto;
+    margin-bottom: 40px;
+    padding: 12px 16px;
+    width: 95%;
+  }
+
+  .footer-credits {
+    font-size: 0.7rem;
+  }
+
+  .footer-author {
+    font-size: 0.72rem;
+  }
+}
+
+/* ==========================================
+   PIE DE PÁGINA INSTITUCIONAL / CRÉDITOS
+   ========================================== */
+.museum-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: 200px;
+  margin-bottom: 40px;
+  max-width: 680px;
+  width: 90%;
+  text-align: center;
+  padding: 16px 24px;
+  background: rgba(12, 20, 32, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 6px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.footer-credits {
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #b8ac96;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.footer-credits strong {
+  color: #e6c88b;
+  font-weight: 500;
+}
+
+.footer-author {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: #a8946e;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.footer-author span {
+  color: #ffd700;
+  font-weight: 600;
+}
